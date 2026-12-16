@@ -1,0 +1,11 @@
+services:
+  redis:
+    ports: !override
+      - "127.0.0.1:6379:6379"
+    networks:
+      default: {}
+      nexahub-backend:
+        aliases: [redis]
+networks:
+  nexahub-backend:
+    external: true
