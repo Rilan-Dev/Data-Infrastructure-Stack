@@ -1,0 +1,16 @@
+services:
+  rabbitmq:
+    hostname: 51e23af8bc5e
+    ports: !override
+      - "127.0.0.1:5672:5672"
+      - "127.0.0.1:15672:15672"
+      - "127.0.0.1:5671:5671"
+      - "127.0.0.1:4369:4369"
+      - "127.0.0.1:25672:25672"
+    networks:
+      default: {}
+      nexahub-backend:
+        aliases: [rabbitmq]
+networks:
+  nexahub-backend:
+    external: true
