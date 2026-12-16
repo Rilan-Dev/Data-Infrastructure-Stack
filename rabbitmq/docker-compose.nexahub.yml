@@ -1,6 +1,6 @@
 services:
   rabbitmq:
-    hostname: 51e23af8bc5e
+    hostname: ${RABBITMQ_RECOVERY_HOSTNAME:?set-existing-RabbitMQ-node-hostname}
     ports: !override
       - "127.0.0.1:5672:5672"
       - "127.0.0.1:15672:15672"

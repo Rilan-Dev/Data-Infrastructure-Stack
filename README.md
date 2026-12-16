@@ -153,3 +153,7 @@ This should return nothing — if it does, something sensitive may be staged.
 ## License
 
 Internal infrastructure repository. No license specified — all rights reserved unless stated otherwise.
+
+## Optional NexaHub shared-network recovery
+
+Use the service-specific docker-compose.nexahub.yml overlay only on hosts that already have the external nexahub-backend network. Existing installations without NexaHub keep their default configuration. For RabbitMQ, set RABBITMQ_RECOVERY_HOSTNAME in the local environment file to the hostname of the existing persisted broker node before using the overlay; do not guess or change the node identity on an existing data volume. The overlays bind published ports to localhost and retain the default service network. Validate with docker compose -f docker-compose.yml -f docker-compose.nexahub.yml config -q in each service directory before deploying. Review existing non-local consumers before changing bind addresses.
