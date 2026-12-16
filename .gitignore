@@ -70,3 +70,9 @@ node_modules
 .env
 .env.*
 .vscode/
+.env
+.env.*
+.vscode/
+.env
+.env.*
+.vscode/
